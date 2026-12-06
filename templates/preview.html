@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="PhishGuard security operations dashboard and phishing URL analysis">
+<link rel="icon" type="image/png" href="../static/phishguard_icon.png">
+<title>PhishGuard XDR | Security Operations</title>
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+<div class="scanlines"></div>
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-symbol">◈</span><span>PhishGuard<span class="brand-light">XDR</span></span></a>
+  <nav><a class="active" href="#top">Dashboard</a><a href="#scanner">Threats</a><a href="#incidents">Incidents</a><a href="#result">AI Analysis</a><a href="#zero-trust">Zero Trust</a><a href="#reports">Reports</a></nav>
+  <div class="top-actions"><span class="system-live"><i></i> SYSTEM ONLINE</span><button class="icon-btn" aria-label="Notifications">♧<b>0</b></button><button class="icon-btn" aria-label="Settings">⚙</button><span class="avatar">PG</span></div>
+</header>
+<main id="top">
+  <div class="page-heading"><div><div class="eyebrow"><i></i> SECURITY OPERATIONS CENTER <span>/ OVERVIEW</span></div><h1>Threat Intelligence <em>Dashboard</em></h1></div><div class="updated"><span class="live-dot"></span> LOCAL ANALYSIS ENGINE <small>· READY TO SCAN</small></div></div>
+
+  <section class="top-grid">
+    <article class="panel threat-panel">
+      <div class="panel-head"><span>THREAT SCORE</span><span class="tiny-status">● AWAITING URL SCAN</span></div>
+      <div class="threat-content">
+        <div class="circuit-copy"><b>PHISHING DETECTION</b><p>Analyze a URL to calculate its phishing risk using the connected model.</p><a href="#scanner">OPEN URL SCANNER ↘</a></div>
+        <div class="score-wrap"><div class="score-ring" id="scoreRing"><div class="score-inner"><span class="score-caption">CURRENT RISK</span><strong id="risk">—</strong><small>/ 100</small><b id="label">NO SCAN YET</b></div></div><div class="score-foot">MODEL CONFIDENCE <b id="conf">—</b></div></div>
+        <div class="score-side"><div><span>THREAT LEVEL</span><b id="threat">—</b></div><div><span>PROTOCOL</span><b id="proto">—</b></div><div><span>URL LENGTH</span><b id="len">—</b></div></div>
+      </div>
+      <div class="score-summary" id="summary">Submit a website address below to see its threat assessment here.</div>
+    </article>
+    <article class="panel map-panel">
+      <div class="panel-head"><span>GLOBAL THREAT LANDSCAPE</span><span class="panel-menu">···</span></div>
+      <div class="map-art"><svg viewBox="0 0 620 270" role="img" aria-label="Decorative world map with network connection points"><defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#52617c" opacity=".72"/></pattern><radialGradient id="hot"><stop stop-color="#ff647f" stop-opacity=".8"/><stop offset="1" stop-color="#ff647f" stop-opacity="0"/></radialGradient></defs><path fill="url(#dots)" d="M34 55l30-18 43 8 24-13 34 13 15 28-21 17-10 29-25 14-17 37-27-4-14-25-25-10-17-31-12-23zm151 119l22-19 25 7 13 25-11 31-19 20-18-19zm60-141l39-20 48 7 25 18 41-5 39 20 46-3 38 18 34-6 29 23-11 22-34 4-16 20-37 3-21 22-33-7-24 18-33-8-17-29-35-5-12-25-39-6-20-23-30-7zm90 104l31-8 26 15 13 34-24 44-27-5-14-34zm124-2l24-10 31 10 9 26-20 15-31-11z"/><g fill="none" stroke="#ff607e" stroke-width="1.5" opacity=".75"><path d="M110 104Q210 5 330 105T505 94"/><path d="M110 104Q210 210 330 105T540 178"/><path d="M330 105Q390 32 505 94"/><path d="M330 105Q410 188 540 178"/></g><g><circle cx="110" cy="104" r="25" fill="url(#hot)"/><circle cx="330" cy="105" r="31" fill="url(#hot)"/><circle cx="505" cy="94" r="25" fill="url(#hot)"/><circle cx="540" cy="178" r="21" fill="url(#hot)"/><g fill="#ff718c"><circle cx="110" cy="104" r="4"/><circle cx="330" cy="105" r="5"/><circle cx="505" cy="94" r="4"/><circle cx="540" cy="178" r="3"/></g></g></svg></div>
+      <div class="map-legend"><span><i class="pink-dot"></i> THREAT NODES</span><span><i class="line-dot"></i> NETWORK ROUTES</span><small>Illustrative visualization · no live geolocation feed</small></div>
+    </article>
+  </section>
+
+  <section class="middle-grid">
+    <article class="panel incidents" id="incidents"><div class="panel-head"><span>RECENT SCAN ACTIVITY</span><a href="#scanner">VIEW SCANNER ↗</a></div><div class="incident-empty"><span class="empty-icon">⌁</span><div><b>NO SCANS IN THIS SESSION</b><p>Your URL scan results will appear here after analysis.</p></div></div><div class="incident-list" id="activityList"></div></article>
+    <article class="panel traffic"><div class="panel-head"><span>THREAT SIGNAL OVERVIEW</span><span class="legend"><i></i> URL RISK <i class="legend-muted"></i> BASELINE</span></div><div class="chart"><div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><svg viewBox="0 0 560 180" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ec4e85" stop-opacity=".35"/><stop offset="1" stop-color="#ec4e85" stop-opacity="0"/></linearGradient></defs><path d="M0 145 L40 133 L80 140 L120 112 L160 126 L200 95 L240 117 L280 78 L320 103 L360 57 L400 87 L440 71 L480 109 L520 85 L560 96 L560 180 L0 180Z" fill="url(#area)"/><path d="M0 145 L40 133 L80 140 L120 112 L160 126 L200 95 L240 117 L280 78 L320 103 L360 57 L400 87 L440 71 L480 109 L520 85 L560 96" fill="none" stroke="#e45d94" stroke-width="2.5"/><path d="M0 130H560" stroke="#77839b" stroke-dasharray="5 6" opacity=".5"/></svg><div class="chart-x"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>NOW</span></div></div><div class="chart-note">Illustrative trend line · updates are not connected to a live traffic sensor</div></article>
+  </section>
+
+  <section class="lower-grid">
+    <article class="panel endpoint"><div class="panel-head"><span>DETECTION ENGINE</span><span class="tiny-status">LOCAL</span></div><div class="metric-row"><span class="metric-icon cyan">⌘</span><div><b>URL FEATURE ANALYSIS</b><small>Hostname · protocol · URL patterns</small></div><strong>READY</strong></div><div class="metric-row"><span class="metric-icon pink">◈</span><div><b>TRAINED ML CLASSIFIER</b><small>Model availability checked at runtime</small></div><strong id="engineStatus">CHECKING</strong></div><div class="metric-row"><span class="metric-icon amber">△</span><div><b>RULE-BASED FALLBACK</b><small>Structural indicators if ML is unavailable</small></div><strong>READY</strong></div></article>
+    <article class="panel vectors"><div class="panel-head"><span>URL RISK INDICATORS</span><span class="panel-menu">···</span></div><div class="bar-item"><span>Suspicious keywords</span><div><i style="width:82%"></i></div></div><div class="bar-item"><span>Hostname structure</span><div><i style="width:66%"></i></div></div><div class="bar-item"><span>URL obfuscation</span><div><i style="width:48%"></i></div></div><div class="bar-item"><span>Protocol signals</span><div><i style="width:35%"></i></div></div><small class="chart-note">Indicator categories · not measured attack frequencies</small></article>
+    <article class="panel packages" id="zero-trust"><div class="panel-head"><span>ZERO TRUST CHECKLIST</span><span class="panel-menu">···</span></div><div class="check-row"><i>✓</i><span>Validate URL format</span><b>ON</b></div><div class="check-row"><i>✓</i><span>Do not execute target page</span><b>ON</b></div><div class="check-row"><i>✓</i><span>Explain risk indicators</span><b>ON</b></div><div class="check-row"><i>✓</i><span>Separate model and fallback</span><b>ON</b></div></article>
+  </section>
+
+  <section class="panel scanner-panel" id="scanner"><div class="scanner-top"><div><div class="eyebrow">LIVE URL ANALYSIS</div><h2>Inspect a suspicious URL</h2><p>Paste a website address to run it through your PhishGuard detection engine.</p></div><span class="scanner-ready"><i></i> SCANNER READY</span></div><div class="scan-form"><div class="url-input"><span>⌁</span><input id="url" autocomplete="off" spellcheck="false" placeholder="https://example.com"></div><button class="scan-btn" onclick="scan()">ANALYZE URL <span>↗</span></button></div><div id="err" class="error"></div><div class="scanner-hints"><span>LOCAL URL ANALYSIS</span><span>NO WEBSITE EXECUTION</span><span>EXPLAINABLE RESULTS</span></div><div class="examples"><span>QUICK TEST</span><button onclick="ex('https://www.wikipedia.org')">Wikipedia</button><button onclick="ex('http://secure-login-account-verify.example.com/login')">Suspicious sample</button></div></section>
+
+  <section id="result" class="result-panel hidden"><div class="result-heading"><div><div class="eyebrow">AI ANALYSIS / SCAN REPORT</div><h2>URL Threat Assessment</h2><p class="scanned-url" id="scannedUrl">Submitted URL</p><h3 id="host">Unknown</h3><p id="summaryResult">Detailed URL intelligence report.</p></div><div class="result-score"><span>RISK SCORE</span><div class="score-ring" id="scoreRingResult"><div><strong id="riskResult">0</strong><small>/100 RISK</small></div></div></div></div>
+  <div class="risk-strip"><div><span>THREAT LEVEL</span><b id="threatResult">—</b></div><div><span>MODEL CONFIDENCE</span><b id="confResult">—</b></div><div><span>PROTOCOL</span><b id="protoResult">—</b></div><div><span>URL LENGTH</span><b id="lenResult">—</b></div></div>
+  <div class="result-grid"><article class="panel"><div class="panel-head"><span>URL INTELLIGENCE</span><span id="analysisType">—</span></div><div id="features" class="feature-list"></div></article><article class="panel"><div class="panel-head"><span>WHY THIS RESULT?</span></div><ul id="reasons" class="reason-list"></ul><div id="positiveBox" class="positive-box hidden"><strong>POSITIVE SIGNALS</strong><ul id="positive"></ul></div></article></div>
+  <div class="model-note"><b id="modelStatus">Checking model status…</b><p id="modelDescription">Model status and analysis method.</p><p id="scoreMeaning">Risk score explanation.</p></div><div class="disclaimer">⚠ A low-risk result is not a guarantee that a website is safe. Treat unexpected login, payment or personal-information requests with caution.</div></section>
+  <footer id="reports"><b>◈ PhishGuard XDR</b><span>AI-BASED PHISHING WEBSITE DETECTION · SEMESTER PROJECT</span><span>LOCAL ANALYSIS · PRIVACY FIRST</span></footer>
+</main>
+<script src="../static/app.js"></script>
+</body></html>
